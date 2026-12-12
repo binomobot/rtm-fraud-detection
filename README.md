@@ -28,6 +28,14 @@ has its own notebooks, bundle and fraud console app.
 |---|---|
 | ![DIY architecture](images/diy_architecture.gif) | ![Feature Views architecture](images/fv_architecture.gif) |
 
+## Fast path on Databricks Free Edition
+
+[`free_edition_demo/`](free_edition_demo/README.md) runs the DIY rules and rolling per-customer state on **serverless
+compute only** — no MSK Kafka, no Lakebase, no classic cluster. It replaces Kafka with JSON files in a Unity Catalog
+Volume and Lakebase with Delta tables, keeps `trigger(availableNow=True)` for finite serverless runs, and exposes the
+same decisions through SQL monitoring views. Verified on Free Edition with two incremental batches (43 Bronze / 43
+Silver / 43 Gold decision rows and a carried-over `VELOCITY_10_5M` block).
+
 ## Repository layout
 
 | Path | Purpose |
@@ -35,6 +43,7 @@ has its own notebooks, bundle and fraud console app.
 | [`getting_started/`](getting_started/) | `00_Introduction`, `RTM_00_Quick_Start` (Real-Time Mode check, no Kafka), optional `compare_tracks_benchmark` |
 | [`diy/`](diy/) | Track A: notebooks, serverless variant, DIY console app, its own bundle |
 | [`feature_views/`](feature_views/) | Track B: notebooks, Feature Views console app, its own bundle |
+| [`free_edition_demo/`](free_edition_demo/README.md) | Serverless-only version of the DIY track for Databricks Free Edition (no Kafka, no Lakebase) |
 | [`contracts/payment_event.schema.json`](contracts/payment_event.schema.json) | The payment event both tracks produce and consume (checked by tests in each track) |
 | `scripts/` | `deploy_app.sh <diy\|feature_views>`, `grant_app_access.py`, `cleanup.sh` |
 | `tests/` | Core and contract tests (`uv run --with pyspark --with pytest pytest tests`) |
